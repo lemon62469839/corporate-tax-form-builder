@@ -329,6 +329,8 @@ const LEDGER_ROWS = { a:12, b:3 };
 const DISP_L = { '상여':'100', '배당':'200', '기타소득':'300', '유보':'400', '기타사외유출':'500', '기타':'600', '임시유보':'700', '이전소득 배당':'810', '출자의 증가':'820' };
 const DISP_R = { '유보':'100', '△유보':'100', '기타':'200', '출자의 증가':'300', '△출자의 증가':'300' };
 function dispCode(side, p){ p=String(p||'').trim(); if(!p) return ''; const t=side==='a'?DISP_L:DISP_R; return (p in t)?t[p]:'#N/A'; }
+/* 15호에 금액이나 처분이 한 줄이라도 있으면 3호 102·103은 15호 합계를 따른다 */
+function f15Filled(v){ return ['a','b'].flatMap(ledgerCodes).some(r=>v(r)!==0 || v.t(r+'p')!==''); }
 const ledgerCodes = side => Array.from({length:LEDGER_ROWS[side]},(_,i)=>side+String(i+1).padStart(2,'0'));
 /* 한 줄 = 과목 · 금액 · 처분 · 코드. 그림 위치: 1번째 줄 가운데 y=556, 줄 간격 62.1 (원본 1587×2243 기준) */
 function ledgerFields(side){
@@ -355,9 +357,9 @@ const FORMS = {
       { id:'z2', title:'① 각 사업연도 소득계산', fields:[
         { code:'101', line:'01', name:'결산서상 당기순손익', type:'input', pos:{x:772,y:280} },
         { code:'102', line:'02', name:'소득조정금액 – 익금산입', type:'input', pos:{x:772,y:333},
-          default:v=>v('a_sum'), note:'비우면 15호 ② 합계' },
+          link:v=>f15Filled(v)?v('a_sum'):null, note:'15호 ② 합계와 연동 (15호가 비어 있으면 직접 입력)' },
         { code:'103', line:'03', name:'소득조정금액 – 손금산입', type:'input', pos:{x:772,y:385},
-          default:v=>v('b_sum'), note:'비우면 15호 ⑤ 합계' },
+          link:v=>f15Filled(v)?v('b_sum'):null, note:'15호 ⑤ 합계와 연동 (15호가 비어 있으면 직접 입력)' },
         { code:'104', line:'04', name:'차가감소득금액', type:'calc',
           calc:v=>v('101')+v('102')-v('103'), note:'(101)+(102)−(103)', pos:{x:772,y:437} },
         { code:'105', line:'05', name:'기부금한도초과액', type:'input', pos:{x:772,y:490} },
@@ -735,6 +737,13 @@ const FORMS = {
           out.push([`${tag} 코드: ${t(r+'n')||'(과목 없음)'} · ${t(r+'p')}`, code, has(r+'c')?String(ref[r+'c']):'엑셀 값 없음',
                     has(r+'c')?String(ref[r+'c'])===code:null, '']);
         });
+        if(c3 in linkVals){  /* 연동 중: 3호 칸은 15호 합계 그대로 → 2구역 엑셀 값과 비교 */
+          const x=has(c3);
+          out.push([`15호 ${no} → 3호 (${c3}) 연동 · 2구역 엑셀 (${c3})과 같은지`, fmt(n(k)), x?fmt(ref[c3]):'엑셀 값 없음', x?num(ref[c3])===n(k):null,
+                    x&&num(ref[c3])!==n(k)?`차이 ${fmt(n(k)-num(ref[c3]))}`:'']);
+          return; }
+        if(!['a','b'].flatMap(ledgerCodes).some(r=>n(r)||t(r+'p'))){
+          out.push([`15호 ${no} = 3호 (${c3})`, '15호 비어 있음', fmt(n(c3)), null, '15호를 채우면 3호 (102)·(103)이 15호 합계와 연동됩니다']); return; }
         const blank=isBlank(values[c3]);
         out.push([`15호 ${no} = 3호 (${c3})`, fmt(n(k)), fmt(n(c3)), blank?null:n(c3)===n(k),
                   blank?`3호 (${c3})이 비어 있어 15호 ${no} 합계를 그대로 씁니다`: n(c3)!==n(k)?`차이 ${fmt(n(k)-n(c3))}`:'']);
@@ -812,7 +821,8 @@ function fmt(n){
 }
 const isBlank = x => x===''||x===undefined||x===null;
 let autoVals = {};   /* 비워 둔 입력 칸에 default 로 채운 값 (화면엔 '자동'으로 표시, 저장값은 빈칸 그대로) */
-function eff(code){ return isBlank(values[code]) && (code in autoVals) ? autoVals[code] : values[code]; }
+let linkVals = {};   /* 다른 서식과 연동된 입력 칸 (3호 102·103 ← 15호 합계). 연동되면 입력값 대신 이 값 */
+function eff(code){ if(code in linkVals) return linkVals[code]; return isBlank(values[code]) && (code in autoVals) ? autoVals[code] : values[code]; }
 const textLike = f => f.type==='text' || f.type==='choice' || !!f.text;
 function shown(f, raw){ const v = raw ? values[f.code] : eff(f.code);
   if(textLike(f)) return v??'';
@@ -827,6 +837,11 @@ function recalc(){
   const v = code => {
     if(code in cache) return cache[code];
     const f=fm[code];
+    if(f && f.link){
+      if(busy[code]) return 0; busy[code]=true;
+      const r=f.link(v); busy[code]=false;
+      if(r!==null && r!==undefined) return cache[code]=linkVals[code]=Math.round(r);
+    }
     if(f && f.type!=='calc' && f.default && isBlank(values[code])){
       if(busy[code]) return 0; busy[code]=true;
       const r=f.default(v); return cache[code]=autoVals[code]= textLike(f) ? String(r??'') : Math.round(r*1e6)/1e6;
@@ -836,8 +851,8 @@ function recalc(){
     return cache[code]= f.text ? String(f.calc(v)??'') : Math.round(f.calc(v));
   };
   v.t = code => { const r=v(code); return (code in cache) ? String(cache[code]) : String(values[code]??'').trim(); };   /* 글자 값 */
-  autoVals={};
-  allFields().filter(f=>f.type==='calc'||f.default).forEach(f=>{ const r=v(f.code); if(f.type==='calc') values[f.code]=r; });
+  autoVals={}; linkVals={};
+  allFields().filter(f=>f.type==='calc'||f.default||f.link).forEach(f=>{ const r=v(f.code); if(f.type==='calc') values[f.code]=r; });
   localStorage.setItem(STORE, JSON.stringify(values));
 }
 
@@ -953,7 +968,7 @@ function renderInput(){
     d.innerHTML=`<h2>${s.title}<span class="tag">${s.aux?'부속 계산':s.fields.length+'칸'}</span></h2>`;
     const tb=document.createElement('table');
     s.fields.forEach(f=>{
-      const tr=document.createElement('tr'), isCalc=f.type==='calc', isText=textLike(f);
+      const tr=document.createElement('tr'), isCalc=f.type==='calc'||(f.code in linkVals), isText=textLike(f);
       let chk='<td class="chk"></td>';
       if(hasRef){
         if(!(f.code in excelRef)) chk='<td class="chk"><span class="st-na" title="엑셀에 없는 칸">–</span></td>';
