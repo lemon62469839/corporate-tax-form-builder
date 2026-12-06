@@ -203,6 +203,35 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
        box-shadow:0 12px 32px rgba(0,0,0,.25);opacity:0;transform:translateY(8px);transition:all .2s;pointer-events:none;z-index:50}
   #msg.show{opacity:1;transform:none}
   @media (max-width:860px){ .app{grid-template-columns:1fr} aside{position:static;height:auto} main,.topbar{padding-left:16px;padding-right:16px} }
+  /* ---------- 입력 화면 인쇄용 배치 (인쇄 직전에 body.pm 을 붙여 높이를 재고, 인쇄가 끝나면 뗀다) ---------- */
+  body.pm aside, body.pm .inbar, body.pm .kpis, body.pm #msg, body.pm .auxnote, body.pm .topbar .chips{display:none!important}
+  body.pm .app, body.pm .shell{display:block!important;min-height:0}
+  body.pm .topbar{padding:0 0 4px!important;width:194mm}
+  body.pm .topbar h1{font-size:15px} body.pm .crumb{font-size:10px;margin:0}
+  body.pm main{width:194mm;padding:0!important;overflow:visible!important}
+  body.pm .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}
+  body.pm .section{box-shadow:none!important;container-type:normal;border-radius:6px;margin:0;break-inside:avoid}
+  body.pm .section h2{padding:4px 8px;font-size:11px}
+  body.pm .section h2 .tag{display:none}
+  body.pm .section td{padding:1px 5px!important;font-size:10px;line-height:1.25}
+  body.pm .section td.name .sub, body.pm .autotext, body.pm .choicetext:not(.ok){display:none}
+  body.pm .choicetext.ok{font-size:9px;margin:0}
+  body.pm .pill{font-size:9px;padding:0 3px;min-width:26px}
+  body.pm .st-ok, body.pm .st-ng, body.pm .st-na{width:14px;height:14px;font-size:8px}
+  body.pm td.val input{font-size:10px!important;border:0!important;background:none!important;padding:1px 2px!important;height:auto}
+  body.pm td.val input::placeholder{color:transparent}
+  body.pm td.chk{width:20px}
+  @media print{ body.pm .topbar{padding:8mm 8mm 4px!important} body.pm main{padding:0 8mm!important} }
+  /* ---------- 전체 인쇄 (body.printall) ---------- */
+  #printAll{display:none}
+  .sheetWrap{position:relative;transform-origin:0 0;transform:scale(var(--ps,.5))}
+  .sheetWrap img{display:block;max-width:none}
+  @media print{
+    body.printall > *:not(#printAll){display:none!important}
+    body.printall #printAll{display:block}
+    .sheet{width:210mm;height:296.5mm;overflow:hidden;break-after:page;page-break-after:always}
+    .sheet:last-child{break-after:auto;page-break-after:auto}
+  }
   /* ---------- 인쇄: 서식 한 장 = A4 한 페이지 (여백 없이 꽉 차게) ---------- */
   @page{size:A4 portrait;margin:0}
   @media print{
@@ -214,18 +243,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
             width:210mm!important;height:296.5mm!important;overflow:hidden!important;page-break-after:avoid;break-after:avoid}
     #overlayWrap{box-shadow:none!important;transform:scale(var(--ps,.5))!important;transform-origin:0 0}
     .mark.edit{outline:none!important;background:none!important}
-    /* 입력 화면을 인쇄할 때: 카드가 쪽 사이에서 잘리지 않게 */
-    main{padding:8mm!important}
-    .canvas ~ *, .kpis{display:none}
-    .section{break-inside:avoid;box-shadow:none!important;container-type:normal;border-radius:6px;margin:0}
-    .section h2{padding:6px 10px;font-size:12px}
-    .section td{padding:2px 6px!important;font-size:10.5px}
-    .section td.name .sub{display:none}
-    .pill{font-size:10px;padding:1px 4px;min-width:30px}
-    .st-ok,.st-ng,.st-na{width:16px;height:16px;font-size:9px}
-    td.val input{font-size:11px!important}
-    .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
-    td.val input{border:0!important;background:none!important;padding:2px!important}
+    /* 입력 화면 인쇄: body.pm 배치를 그대로 쓰고, 측정한 배율(--pz)로 줄여 A4 한 장에 맞춘다 */
+    body.pm main{zoom:var(--pz,1)}
     body:has(.canvas) main{padding:0!important}
   }
 </style>
@@ -241,6 +260,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         <button class="tool" id="btnExport">⤓ 값 저장</button>
         <label class="tool">⤒ 값 열기<input type="file" id="jsonFile" accept=".json" hidden></label>
       </div>
+      <button class="tool" id="btnPrintAll">🖨 전체 인쇄 (1호 → 3호)</button>
       <button class="tool danger" id="btnClear">↺ 값 모두 지우기</button>
     </div>
   </aside>
@@ -803,7 +823,7 @@ function renderOverlay(){
     <button class="btn" id="resetPos">위치 처음대로</button>
     <label class="btn">서식 그림 바꾸기<input type="file" id="imgFile" accept="image/*" hidden></label>
     <span class="sep"></span>
-    <button class="btn pri" id="printBtn">인쇄</button></div>
+    <button class="btn pri" id="printBtn">인쇄</button><button class="btn" id="printAllBtn">전체 인쇄</button></div>
     <div class="canvas"><div id="overlayWrap" style="transform:scale(${zoom})">${img?`<img id="formImg" src="${img}">`
       :'<div style="width:800px;height:300px;display:flex;align-items:center;justify-content:center;color:#888">서식 그림을 넣어 주세요</div>'}</div></div>`;
   const setZoom=z=>{ zoom=Number(z); renderOverlay(); };
@@ -816,6 +836,7 @@ function renderOverlay(){
   };
   document.getElementById('resetPos').onclick=()=>{ delete positions[current]; localStorage.setItem(POSSTORE,JSON.stringify(positions)); renderOverlay(); };
   document.getElementById('printBtn').onclick=()=>window.print();
+  document.getElementById('printAllBtn').onclick=printAll;
   document.getElementById('editPos').onchange=()=>placeMarks();
   const im=document.getElementById('formImg');
   if(im){ const fit=()=>{ const w=document.getElementById('overlayWrap');
@@ -826,11 +847,11 @@ function renderOverlay(){
           im.complete?fit():im.onload=fit; }
 }
 
-function placeMarks(){
-  const wrap=document.getElementById('overlayWrap'); wrap.querySelectorAll('.mark').forEach(x=>x.remove());
-  const edit=document.getElementById('editPos').checked;
-  const saved=positions[current]||{};
-  FORMS[current].sections.filter(s=>!s.aux).flatMap(s=>s.fields).forEach((f,i)=>{
+function placeMarks(wrapEl, key){   /* wrapEl·key 를 주면 그 서식을 그 자리에 찍는다 (전체 인쇄용) */
+  const k=key||current, wrap=wrapEl||document.getElementById('overlayWrap'); wrap.querySelectorAll('.mark').forEach(x=>x.remove());
+  const edit=!wrapEl && document.getElementById('editPos').checked;
+  const saved=positions[k]||{};
+  FORMS[k].sections.filter(s=>!s.aux).flatMap(s=>s.fields).forEach((f,i)=>{
     const p=Object.assign({x:400,y:40+i*30}, f.pos||{}, saved[f.code]||{});
     if(f.type==='choice'){  /* 고른 번호 위에 동그라미 */
       const o=f.options.find(x=>x.v===String(values[f.code]??'').trim()); if(!o) return;
@@ -841,7 +862,7 @@ function placeMarks(){
     if(p.w && shown(f)) d.style.width=p.w+'px';   /* mask 칸: 서식에 인쇄된 점(. . ~ . .)을 흰 바탕으로 덮는 폭 */
     d.textContent=shown(f) || (edit?`(${f.tag||f.code})`:'');
     d.style.left=p.x+'px'; d.style.top=p.y+'px';
-    if(edit) d.onmousedown=e=>{
+    if(edit) d.onmousedown=e=>{  /* 위치 조정은 지금 보는 서식에서만 */
       e.preventDefault(); const sx=e.clientX, sy=e.clientY, ox=p.x, oy=p.y;
       const mv=ev=>{ p.x=ox+(ev.clientX-sx)/zoom; p.y=oy+(ev.clientY-sy)/zoom; d.style.left=p.x+'px'; d.style.top=p.y+'px'; };
       const up=()=>{ document.removeEventListener('mousemove',mv); document.removeEventListener('mouseup',up);
@@ -925,6 +946,43 @@ function importExcel(file){ return importExcels([file]); }
 function say(t){ const m=document.getElementById('msg'); m.textContent=t; m.classList.add('show'); clearTimeout(say.t); say.t=setTimeout(()=>m.classList.remove('show'),5000); }
 function render(){ renderTabs(); renderTopbar(); window.scrollTo(0,0); view==='home'?renderHome():(view==='input'||view==='aux')?renderInput():renderOverlay(); }
 
+/* 인쇄 영역 고정: 입력 화면은 내용 전체를 A4 한 장(194×281mm 안쪽)에 들어가게 자동으로 줄인다.
+   서식 화면은 그림 배율(--ps)로 이미 한 장에 맞춘다. */
+function fitPrint(){
+  if(view!=='input' && view!=='aux') return;
+  document.body.classList.add('pm'); const m=document.getElementById('main'), t=document.getElementById('topbar');
+  m.style.removeProperty('--pz');
+  const pageH=281*96/25.4, h=m.scrollHeight + t.offsetHeight;
+  document.documentElement.style.setProperty('--pz', Math.min(1, (pageH-4)/h));
+  m.style.setProperty('--pz', Math.min(1, (pageH - t.offsetHeight - 4)/m.scrollHeight));
+}
+window.addEventListener('beforeprint', ()=>{ if(!document.body.classList.contains('printall')) fitPrint(); });
+
+/* 전체 인쇄: 그림이 있는 서식을 호수 순서(1호 → 3호 …)대로 한 장씩 이어서 인쇄한다. 값이 찍힌 서식 그대로. */
+function buildPrintAll(){
+  let box=document.getElementById('printAll'); if(box) box.remove();
+  box=document.createElement('div'); box.id='printAll';
+  formKeys().filter(k=>FORMS[k].image||localStorage.getItem(IMGSTORE+k)).forEach(k=>{
+    const sheet=document.createElement('div'); sheet.className='sheet';
+    const w=document.createElement('div'); w.className='sheetWrap';
+    const img=new Image(); img.src=localStorage.getItem(IMGSTORE+k)||FORMS[k].image; w.appendChild(img);
+    sheet.appendChild(w); box.appendChild(sheet); placeMarks(w,k);
+    const fit=()=>w.style.setProperty('--ps', Math.min(793.7/img.naturalWidth, 1120/img.naturalHeight));
+    img.complete?fit():img.onload=fit;
+  });
+  document.body.appendChild(box); return box;
+}
+function printAll(){
+  buildPrintAll(); document.body.classList.add('printall');
+  const imgs=[...document.querySelectorAll('#printAll img')];
+  Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>i.onload=i.onerror=r))).then(()=>{
+    imgs.forEach(i=>i.parentElement.style.setProperty('--ps', Math.min(793.7/i.naturalWidth, 1120/i.naturalHeight)));
+    window.print();
+  });
+}
+window.addEventListener('afterprint', ()=>{ document.body.classList.remove('printall'); const b=document.getElementById('printAll'); if(b) b.remove(); });
+window.addEventListener('afterprint', ()=>document.body.classList.remove('pm'));
+
 document.getElementById('xlsFile').onchange=e=>{ if(e.target.files.length) importExcels(e.target.files); e.target.value=''; };
 /* 엑셀 파일 여러 개를 화면에 끌어다 놓아도 불러온다 */
 let dragDepth=0;
@@ -933,6 +991,7 @@ window.addEventListener('dragleave',()=>{ if(--dragDepth<=0){ dragDepth=0; docum
 window.addEventListener('dragover',e=>e.preventDefault());
 window.addEventListener('drop',e=>{ e.preventDefault(); dragDepth=0; document.body.classList.remove('dragging');
   if(e.dataTransfer.files.length) importExcels(e.dataTransfer.files); });
+document.getElementById('btnPrintAll').onclick=printAll;
 document.getElementById('btnClear').onclick=()=>{ if(confirm('입력한 값을 모두 지울까요?')){ values={}; excelRef={}; localStorage.removeItem(REFSTORE); recalc(); render(); } };
 document.getElementById('btnExport').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(values,null,1)],{type:'application/json'})); a.download='법인세신고서_값.json'; a.click(); };
 document.getElementById('jsonFile').onchange=e=>{ const r=new FileReader(); r.onload=()=>{ values=JSON.parse(r.result); recalc(); render(); }; r.readAsText(e.target.files[0]); e.target.value=''; };
