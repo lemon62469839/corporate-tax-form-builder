@@ -193,14 +193,17 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   select.choice{width:100%;padding:7px 8px;border:1px solid var(--line,#d9dee7);border-radius:8px;font:inherit;font-size:13px;background:#fff;color:inherit}
   select.choice.bad{border-color:var(--ng);color:var(--ng)}
   .mark.center{transform:translate(-50%,-50%);font-size:20px;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
-  .section.ledger{grid-column:1/-1}
+  .ledgers{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .ledgers .section.ledger:first-child h2{border-left:4px solid #2563eb;padding-left:10px}
+  .ledgers .section.ledger:last-child h2{border-left:4px solid #db2777;padding-left:10px}
+  @media (max-width:1100px){ .ledgers{grid-template-columns:1fr} }
   .ltab{width:100%;border-collapse:collapse}
   .ltab th{font-size:12px;color:var(--ink3);font-weight:600;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
   .ltab th small{font-weight:400}
   .ltab td{padding:4px 6px;border-bottom:1px solid #eef1f5;vertical-align:top}
   .ltab td input{width:100%;box-sizing:border-box}
   .ltab .no{width:34px;color:var(--ink3);text-align:center;font-size:12px;padding-top:12px}
-  .ltab .amt{width:22%} .ltab .amt input{text-align:right} .ltab .cd{width:12%} .ltab .chk{width:44px;text-align:center;padding-top:10px}
+  .ltab .amt{width:24%} .ltab th:nth-child(4){width:21%} .ltab td input{font-size:12.5px;padding-left:5px;padding-right:5px} .ltab .amt input{text-align:right} .ltab .cd{width:58px} .ltab .chk{width:44px;text-align:center;padding-top:10px}
   .ltab tfoot td{border-top:2px solid var(--line);font-weight:700;padding-top:8px} .ltab .shade{background:#f1f3f7}
   .ltab .sumlab{padding-top:12px}
   .lhint{font-size:11.5px;color:var(--ink3);margin-top:8px}
@@ -705,12 +708,12 @@ const FORMS = {
         { code:'P15_name', tag:'법인명', name:'법인명', type:'text', default:v=>v.t('H03'), note:'1호 ③', pos:{x:1282,y:230, align:'left'} },
         { code:'P15_biz', tag:'사업자', name:'사업자등록번호', type:'text', default:v=>v.t('H01'), note:'1호 ①', pos:{x:1282,y:311, align:'left'} },
       ]},
-      { id:'z15_a', title:'익금산입 및 손금불산입 (① 과목 · ② 금액 · ③ 소득처분)', ledger:'a', fields:[
+      { id:'z15_a', title:'왼쪽 · 익금산입 및 손금불산입 (①~③)', ledger:'a', fields:[
         ...ledgerFields('a', LEDGER_ROWS.a),
         { code:'a_sum', tag:'②합계', name:'익금산입 및 손금불산입 합계', type:'calc', ledgerSum:true,
           calc:v=>ledgerCodes('a').reduce((t,r)=>t+v(r),0), note:'② 금액 줄 모두 더함 → 3호 102', pos:{x:528,y:1985} },
       ]},
-      { id:'z15_b', title:'손금산입 및 익금불산입 (④ 과목 · ⑤ 금액 · ⑥ 소득처분)', ledger:'b', fields:[
+      { id:'z15_b', title:'오른쪽 · 손금산입 및 익금불산입 (④~⑥)', ledger:'b', fields:[
         ...ledgerFields('b', LEDGER_ROWS.b),
         { code:'b_sum', tag:'⑤합계', name:'손금산입 및 익금불산입 합계', type:'calc', ledgerSum:true,
           calc:v=>ledgerCodes('b').reduce((t,r)=>t+v(r),0), note:'⑤ 금액 줄 모두 더함 → 3호 103', pos:{x:1183,y:1985} },
@@ -943,7 +946,9 @@ function renderInput(){
     ${Object.entries(LISTS).filter(([,l])=>l).map(([k,l])=>`<datalist id="dl_${k}">${l.map(x=>`<option value="${x}">`).join('')}</datalist>`).join('')}`;
   const grid=m.querySelector('.grid');
   secs.forEach(s=>{
-    if(s.ledger){ grid.appendChild(ledgerSection(s, hasRef)); return; }
+    if(s.ledger){  /* 15호: 익금산입(왼쪽) · 손금산입(오른쪽)을 서식처럼 나란히 */
+      let lw=grid.querySelector('.ledgers'); if(!lw){ lw=document.createElement('div'); lw.className='ledgers'; grid.appendChild(lw); }
+      lw.appendChild(ledgerSection(s, hasRef)); return; }
     const d=document.createElement('div'); d.className='section'+(s.aux?' aux':'');
     d.innerHTML=`<h2>${s.title}<span class="tag">${s.aux?'부속 계산':s.fields.length+'칸'}</span></h2>`;
     const tb=document.createElement('table');
@@ -998,7 +1003,7 @@ function ledgerSection(s, hasRef){
       ${ng?`<div class="ngtext">엑셀 ${textLike(f)?excelRef[c]:fmt(excelRef[c])}</div>`:''}</td>`; };
   const mark=c=>!hasRef||!(c in excelRef)?'<span class="st-na">–</span>':sameAsExcel(fm[c])?'<span class="st-ok">✓</span>':'<span class="st-ng">✕</span>';
   d.innerHTML=`<h2>${s.title}<span class="tag">${rows.length}줄</span></h2>
-    <table class="ltab"><thead><tr><th class="no">줄</th><th>${L[0]} 과목</th><th class="amt">${L[1]} 금액</th><th>${L[2]} 처분</th><th class="cd">코드 <small>작성기 계산</small></th><th class="chk">엑셀</th></tr></thead>
+    <table class="ltab"><thead><tr><th class="no">줄</th><th>${L[0]} 과목</th><th class="amt">${L[1]} 금액</th><th>${L[2]} 처분</th><th class="cd">코드</th><th class="chk">엑셀</th></tr></thead>
     <tbody>${rows.map((r,i)=>`<tr><td class="no">${i+1}</td>${cell(r+'n')}${cell(r,'amt')}${cell(r+'p')}${cell(r+'c','cd')}<td class="chk">${mark(r+'c')}</td></tr>`).join('')}</tbody>
     <tfoot><tr><td class="no"></td><td class="sumlab">합계 (${sum.tag.replace('합계','')})<div class="sub"><span class="formula">${sum.note}</span></div></td>${cell(sum.code,'amt')}<td colspan="2" class="shade"></td><td class="chk">${mark(sum.code)}</td></tr></tfoot></table>
     <div class="lhint">처분은 코드표 글자 그대로 (${Object.keys(s.ledger==='a'?DISP_L:DISP_R).map(k=>k+' '+(s.ledger==='a'?DISP_L:DISP_R)[k]).join(' · ')})</div>`;
