@@ -190,6 +190,15 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   .mark.mask{background:#fff;padding:2px 6px}
   .mark.ring{width:40px;height:40px;border:3px solid #1d4ed8;border-radius:50%;transform:translate(-50%,-50%);padding:0;pointer-events:none}
   .mark.ring.wide{width:52px;height:40px}
+  select.choice{width:100%;padding:7px 8px;border:1px solid var(--line,#d9dee7);border-radius:8px;font:inherit;font-size:13px;background:#fff;color:inherit}
+  select.choice.bad{border-color:var(--ng);color:var(--ng)}
+  .checks{background:#fff;border:1px solid #dbe3f0;border-radius:14px;padding:14px 18px;margin-bottom:16px}
+  .checks h3{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+  .checks h3 a{font-size:12px;font-weight:500;color:#1d4ed8;text-decoration:none}
+  .ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;padding:5px 0;line-height:1.5}
+  .ck i{flex:none;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#3b82f6;margin-top:1px}
+  .ck.warn i{background:#e0892b} .ck.warn span{color:#8a4b00}
+  .cknote{font-size:11px;color:var(--ink3);margin-top:6px}
   .choicetext{font-size:11px;color:var(--ink3);margin-top:3px;text-align:left;line-height:1.4}
   .choicetext.ok{color:#1d4ed8;font-weight:600}
   .choicetext.bad{color:var(--ng)}
@@ -204,7 +213,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   #msg.show{opacity:1;transform:none}
   @media (max-width:860px){ .app{grid-template-columns:1fr} aside{position:static;height:auto} main,.topbar{padding-left:16px;padding-right:16px} }
   /* ---------- 입력 화면 인쇄용 배치 (인쇄 직전에 body.pm 을 붙여 높이를 재고, 인쇄가 끝나면 뗀다) ---------- */
-  body.pm aside, body.pm .inbar, body.pm .kpis, body.pm #msg, body.pm .auxnote, body.pm .topbar .chips{display:none!important}
+  body.pm aside, body.pm .inbar, body.pm .kpis, body.pm #msg, body.pm .auxnote, body.pm .checks, body.pm .topbar .chips{display:none!important}
   body.pm .app, body.pm .shell{display:block!important;min-height:0}
   body.pm .topbar{padding:0 0 4px!important;width:194mm}
   body.pm .topbar h1{font-size:15px} body.pm .crumb{font-size:10px;margin:0}
@@ -236,7 +245,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   @page{size:A4 portrait;margin:0}
   @media print{
     html,body{background:#fff!important;margin:0;padding:0}
-    aside,.topbar,.bar,#msg,.inbar,.auxnote{display:none!important}
+    aside,.topbar,.bar,#msg,.inbar,.auxnote,.checks{display:none!important}
+    select.choice{appearance:none;border-color:transparent}
     .app,.shell{display:block!important;min-height:0}
     main{padding:0!important;overflow:visible!important}
     .canvas{background:none!important;padding:0!important;box-shadow:none!important;border-radius:0!important;
@@ -492,10 +502,12 @@ const FORMS = {
           options:[{v:'1', l:'정기신고', at:{x:1044,y:638}}, {v:'2', l:'수정신고', at:{x:1044,y:670}}, {v:'3', l:'기한후 신고', at:{x:1044,y:702}}, {v:'4', l:'중도폐업신고', at:{x:1044,y:732}}, {v:'5', l:'경정청구', at:{x:1044,y:764}}] },
       ]},
       { id:'z1_date', title:'⑱ ~ ⑳ 법인유형 · 결산확정일 · 신고일', fields:[
-        { code:'H18', tag:'⑱', name:'법인유형별 구분', type:'text', xlrow:'⑱', xlpart:0, pos:{x:415,y:795, align:'left'} },
-        { code:'H18c', tag:'⑱코드', name:'법인유형별 구분 코드', type:'text', xlrow:'⑱', xlpart:1, pos:{x:711,y:795, align:'left'} },
+        { code:'H18', tag:'⑱', name:'법인유형별 구분 (목록에서 고르거나 입력)', type:'text', list:'CORP_TYPES', xlrow:'⑱', xlpart:0, pos:{x:415,y:795, align:'left'} },
+        { code:'H18c', tag:'⑱코드', name:'법인유형별 구분 코드', type:'text', xlrow:'⑱', xlpart:1, pos:{x:711,y:795, align:'left'},
+          default:v=>corpCode(v.t('H18')), note:'비우면 ⑱ 이름으로 코드 자동 (작성방법 6, 해당 없으면 기타법인 100)' },
         { code:'H19', tag:'⑲', name:'결산확정일', type:'text', xlrow:'⑲', pos:{x:1039,y:795, align:'left'} },
-        { code:'H20', tag:'⑳', name:'신고일', type:'text', xlrow:'⑳', pos:{x:415,y:827, align:'left'} },
+        { code:'H20', tag:'⑳', name:'신고일', type:'text', xlrow:'⑳', pos:{x:415,y:827, align:'left'},
+          default:v=>v.t('DL_due'), note:'비우면 신고기한 날짜 (부속 계산 · 신고·납부 기한)' },
       ]},
       { id:'z1_yn', title:'㉓ ~ ㊱ 해당 여부 (1 해당 · 2 미해당)', fields:[
         { code:'H23', tag:'㉓', name:'주식변동', type:'choice', xlrow:'㉓',
@@ -585,9 +597,75 @@ const FORMS = {
         { code:'44t', tag:'㊹t', name:'㊹ 차감납부세액', type:'calc', 
           calc:v=>v('155'), note:'3호 (155)', pos:{x:1418,y:1464} },
       ]},
-    ]
+      /* ---------- 1호 부속: 신고·납부 기한 (법인세법 §60①·⑦, §64②, 지방세법 §103조의23, 국세기본법 §5①) ----------
+         날짜는 적어 두지 않고 ⑪ 사업연도·㉟·⑮·⑯ 에서 계산한다. 서식 그림에는 찍지 않음(aux). */
+      { id:'z1_due', aux:true, title:'신고·납부 기한 (1호 ⑪ · ㉟ · ⑮ 에서 계산)', fields:[
+        { code:'DL_end', name:'사업연도 종료일', type:'calc', text:true,
+          calc:v=>fmtD(parseD(v.t('H11'),true)), note:'⑪ 사업연도의 ~ 뒤 날짜' },
+        { code:'DL_mon', name:'신고기한 (종료일이 속하는 달 말일부터 몇 개월)', type:'calc',
+          calc:v=>v.t('H35')==='1'?4:3, note:'㉟ 성실신고확인서 제출 1 → 4개월, 아니면 3개월 (법인세법 §60①)' },
+        { code:'DL_ext', name:'㉒ 연장승인 받은 연장기한 (있을 때만, 예 2027.04.30)', type:'text',
+          note:'외부감사 미종료로 연장승인 받은 경우 (§60⑦, 1개월 이내 · 이자상당액 가산)' },
+        { code:'DL_due', name:'법인세 신고·납부기한', type:'calc', text:true,
+          calc:v=>{ const x=parseD(v.t('DL_ext')); if(x) return fmtD(x);
+                    const e=parseD(v.t('H11'),true); return e?fmtD(nextBiz(monthEnd(e,v('DL_mon')))):''; },
+          note:'말일이 토·일·공휴일이면 다음 날 (국세기본법 §5①) · ㉒ 연장기한이 있으면 그 날' },
+        { code:'DL_inst', name:'분납기한 (㊸ 분납할 세액)', type:'calc', text:true,
+          calc:v=>{ const e=parseD(v.t('H11'),true); if(!e) return '';
+                    if(!(v('43t')>0)) return '분납 없음';
+                    return fmtD(nextBiz(monthEnd(e,v('DL_mon')+(isSME(v.t('H15'))?2:1)))); },
+          note:'납부기한 지난 날부터 1개월, ⑮ 중소기업(11·21·30·60)은 2개월 (§64②)' },
+        { code:'DL_local', name:'법인지방소득세 신고·납부기한', type:'calc', text:true,
+          calc:v=>{ const e=parseD(v.t('H11'),true); return e?fmtD(nextBiz(monthEnd(e,v('DL_mon')+1))):''; },
+          note:'종료일부터 4개월, 성실신고 5개월 (지방세법 §103조의23)' },
+        { code:'DL_state', name:'⑳ 신고일 기준 판정', type:'calc', text:true,
+          calc:v=>{ const d=parseD(v.t('H20')), due=parseD(v.t('DL_due')); if(!d||!due) return '';
+                    const n=Math.round((d-due)/864e5); return n===0?`기한 내 (기한 당일)`:n<0?`기한 내 (기한까지 ${-n}일 남음)`:`기한 후 ${n}일`; },
+          note:'⑳ 신고일 − 신고기한' },
+      ]},
+    ],
+    /* 1호 작성방법·신고안내로 점검 (입력 화면 위에 표시). n=숫자 값, t=글자 값 */
+    checks:(n,t)=>{
+      const out=[], due=t('DL_due'), d=parseD(t('H20')), dd=parseD(due), late=d&&dd&&d>dd;
+      if(t('H35')==='1') out.push(['info',`㉟ 성실신고확인서 제출 → 신고기한이 1개월 늘어 4개월: <b>${due||'⑪ 사업연도를 넣으면 계산'}</b>`]);
+      if(late && t('H17')==='1') out.push(['warn',`⑳ 신고일(${t('H20')})이 신고기한(${due})보다 늦습니다. ⑰ 신고구분을 3 기한후 신고로 확인하세요.`]);
+      if(!late && dd && d && t('H17')==='3') out.push(['warn',`⑰ 3 기한후 신고인데 ⑳ 신고일이 기한(${due}) 안입니다.`]);
+      if(t('H17')==='4') out.push(['info','⑰ 4 중도폐업신고: ⑫ 수시부과기간(사업연도 개시일~사유발생일)을 적어야 합니다 (작성방법 3).']);
+      if(t('H16')==='1') out.push(['info','⑯ 외부감사대상: 현금흐름표 첨부, 전자신고 시 대표자 서명·날인 신고서 제출 (작성방법 25). 감사가 끝나지 않으면 기한 3일 전까지 연장 신청 가능(§60⑦) → 부속 계산의 ㉒ 연장기한.']);
+      if(t('H23')==='1') out.push(['info','㉓ 주식변동 해당: 주식등변동상황명세서를 반드시 첨부 (작성방법 8).']);
+      if(t('H24')==='1') out.push(['info','㉔ 장부전산화 해당: 전산조직운용명세서 첨부 (작성방법 9).']);
+      if(t('H26')==='1') out.push(['info','㉖ 결손금소급공제: 소급공제법인세액환급신청서(별지 제68호서식) 제출 (신고안내 1).']);
+      if(/^(50|60|74|84|94)$/.test(t('H15'))) out.push(['info','⑮ 비영리법인: 비영리법인의 수익사업수입명세서(별지 제57호서식) 첨부 (작성방법 23).']);
+      if(t('H14')==='1' && !t('H45')) out.push(['warn','⑭ 외부조정인데 ㊺ 조정반번호가 비어 있습니다 (작성방법 21).']);
+      const s=parseD(t('H19')); if(s&&d&&s>d) out.push(['warn','⑲ 결산확정일이 ⑳ 신고일보다 늦습니다.']);
+      if(n('43t')>0 && n('42t')<=10000000) out.push(['warn','㊷ 차감납부할세액이 1천만원 이하라 분납할 수 없습니다 (§64②).']);
+      if(n('43t')>0) out.push(['info',`㊸ 분납 ${fmt(n('43t'))}원 → 분납기한 <b>${t('DL_inst')}</b>`]);
+      if(t('DL_local')) out.push(['info',`법인지방소득세 신고·납부기한 <b>${t('DL_local')}</b> (신고안내 2)`]);
+      return out;
+    }
   }
 };
+
+/* ⑱ 법인유형별 구분표 (1호 작성방법 6). 해당 없으면 기타법인(100) */
+const CORP_TYPES = [['기타법인','100'],
+  ['은행','101'],['증권','102'],['생명보험','103'],['손해보험','104'],['금융지주회사','105'],['상호저축은행','106'],['신탁회사','107'],['종합금융회사','108'],['선물회사','109'],['신기술금융회사','110'],['신용카드사','111'],['재보험사','112'],['투자자문회사','113'],['시설대여회사(리스회사포함)','114'],['할부금융회사','115'],['기타금융회사','199'],
+  ['유동화전문회사','201'],['투자회사 등(자본시장법)','202'],['기업구조조정부동산투자회사','203'],['위탁관리부동산투자회사','204'],['선박투자회사','205'],['기타 특수목적의 명목회사','206'],['기업구조조정투자회사','207'],['민간임대·공공주택 특수목적법인','208'],['문화산업전문회사','209'],['해외자원개발투자회사','210'],
+  ['정비사업조합','301'],['농협','302'],['수협','303'],['신용협동조합','304'],['새마을금고','305'],['영농조합','306'],['영어조합','307'],['학교법인','308'],['의료법인','309'],['산학협력단','310'],['산림조합','311'],['인삼협동조합','312'],['소비자생활협동조합','313'],['기타 조합법인','399'],
+  ['정부투자기관','401'],['정부출자기관','402'],['지방공기업(투자)','403'],['지방공기업(출자)','404'],['그 밖의 공기업','499'],
+  ['지주회사','501'],['공공연구기관첨단기술지주회사','502'],['산학연협력기술지주회사','503']];
+function corpCode(name){ name=String(name||'').trim(); if(!name) return '';
+  const k=x=>x.replace(/\s|\(.*?\)/g,''); const r=CORP_TYPES.find(([n])=>k(n)===k(name)); return r?r[1]:''; }
+const isSME = c => ['11','21','30','60'].includes(String(c).trim());
+
+/* 날짜: '2026.12.31', '2026-12-31', '2026년 12월 31일' 모두 읽음. last=true 면 마지막 날짜(⑪ 의 ~ 뒤) */
+function parseD(s,last){ const m=[...String(s||'').matchAll(/(\d{4})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})/g)];
+  if(!m.length) return null; const x=last?m[m.length-1]:m[0]; const d=new Date(+x[1],+x[2]-1,+x[3]); return isNaN(d)?null:d; }
+function fmtD(d){ if(!d) return ''; const z=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}.${z(d.getMonth()+1)}.${z(d.getDate())}`; }
+function monthEnd(d,add){ return new Date(d.getFullYear(), d.getMonth()+add+1, 0); }   /* d 가 속한 달 + add 개월의 말일 */
+/* 날짜가 고정된 공휴일·노동절 (월일). 설날·추석·대체공휴일·선거일은 해마다 달라 넣지 않음 → 화면 안내 */
+const FIXED_HOLIDAYS = ['01-01','03-01','05-01','05-05','06-06','08-15','10-03','10-09','12-25'];
+function nextBiz(d){ d=new Date(d); const md=x=>String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+  while(d.getDay()===0||d.getDay()===6||FIXED_HOLIDAYS.includes(md(d))) d.setDate(d.getDate()+1); return d; }
 
 /* 법인세 세율표 (「법인세법」 제55조, 2026.1.1 이후 개시 사업연도) — 금액이 아니라 법정 세율이다.
    upTo = 과세표준 이하(마지막 구간은 null), rate = 세율 숫자(20% → 20).
@@ -637,7 +715,7 @@ function fmt(n){
 const isBlank = x => x===''||x===undefined||x===null;
 let autoVals = {};   /* 비워 둔 입력 칸에 default 로 채운 값 (화면엔 '자동'으로 표시, 저장값은 빈칸 그대로) */
 function eff(code){ return isBlank(values[code]) && (code in autoVals) ? autoVals[code] : values[code]; }
-const textLike = f => f.type==='text' || f.type==='choice';
+const textLike = f => f.type==='text' || f.type==='choice' || !!f.text;
 function shown(f, raw){ const v = raw ? values[f.code] : eff(f.code);
   if(textLike(f)) return v??'';
   if(f.unit==='%') return (v===''||v===undefined)?'':(Math.round(Number(v)*10000)/100)+'%';
@@ -653,12 +731,13 @@ function recalc(){
     const f=fm[code];
     if(f && f.type!=='calc' && f.default && isBlank(values[code])){
       if(busy[code]) return 0; busy[code]=true;
-      return cache[code]=autoVals[code]=Math.round(f.default(v)*1e6)/1e6;
+      const r=f.default(v); return cache[code]=autoVals[code]= textLike(f) ? String(r??'') : Math.round(r*1e6)/1e6;
     }
     if(!f || f.type!=='calc') return num(values[code]);
     if(busy[code]) return 0; busy[code]=true;
-    return cache[code]=Math.round(f.calc(v));
+    return cache[code]= f.text ? String(f.calc(v)??'') : Math.round(f.calc(v));
   };
+  v.t = code => { const r=v(code); return (code in cache) ? String(cache[code]) : String(values[code]??'').trim(); };   /* 글자 값 */
   autoVals={};
   allFields().filter(f=>f.type==='calc'||f.default).forEach(f=>{ const r=v(f.code); if(f.type==='calc') values[f.code]=r; });
   localStorage.setItem(STORE, JSON.stringify(values));
@@ -756,10 +835,12 @@ function renderInput(){
   const auxCodes=form.sections.filter(s=>s.aux).flatMap(s=>s.fields.map(f=>f.code));
   const usesAux=f=>f.type==='calc' && auxCodes.some(c=>String(f.calc).includes(`'${c}'`));
   m.innerHTML=`${kr.length?`<div class="kpis">${kr.map(f=>`<div class="kpi"><small><em>${f.tag||f.code}</em>${f.name.replace(/\s*\(.*\)$/,'').replace(/^[㊲-㊿]\s*/,'')}</small><b class="num">${shown(f)||'–'}</b></div>`).join('')}</div>`:''}
-    ${isAux?`<div class="auxnote">부속 계산서는 서식 칸에 들어갈 값을 구하는 보조 계산입니다. 서식 그림에는 찍지 않고, 결과는 3호 입력 화면의 해당 칸으로 이어집니다.</div>`:''}
+    ${isAux?`<div class="auxnote">부속 계산서는 서식 칸에 들어갈 값을 구하는 보조 계산입니다. 서식 그림에는 찍지 않고, 결과는 ${form.no}호 입력 화면의 해당 칸으로 이어집니다.</div>`:''}
     <div class="inbar"><div class="legend"><span><i></i>직접 입력</span><span><i class="c"></i>작성기가 계산</span><span>음수는 △ 또는 - 로 입력</span></div>
       <div class="seg" id="colSeg">${[1,2,3].map(n=>`<button data-c="${n}" class="${n==cols?'on':''}">${n}열</button>`).join('')}</div></div>
-    <div class="grid" style="--cols:${cols}"></div>`;
+    ${form.checks&&!isAux?checksHTML(form):''}
+    <div class="grid" style="--cols:${cols}"></div>
+    <datalist id="dl_CORP_TYPES">${CORP_TYPES.map(([n,c])=>`<option value="${n}" label="${c}">`).join('')}</datalist>`;
   const grid=m.querySelector('.grid');
   secs.forEach(s=>{
     const d=document.createElement('div'); d.className='section'+(s.aux?' aux':'');
@@ -780,16 +861,19 @@ function renderInput(){
                  !isAux&&usesAux(f)?`<a class="auxlink" href="#${current}/aux">부속 계산 보기 →</a>`:''].filter(Boolean).join(' ');
       tr.innerHTML=`<td class="code"><span class="pill${isNo?'':' aux'}">${isNo?(f.tag||f.code):'부속'}</span></td>
         <td class="name">${f.name}${sub?`<div class="sub">${sub}</div>`:''}</td>
-        <td class="val"><input data-code="${f.code}" class="${isCalc?'calc':''}${ng?' bad':''}" ${isCalc?'readonly tabindex="-1"':''}
-             value="${isCalc?shown(f):shown(f,true)}" placeholder="${isCalc?'':(isAutoNow?'자동 '+shown(f):'0')}" style="${isText?'text-align:left':''}">
+        <td class="val">${f.type==='choice'?choiceSelect(f,ng):`<input data-code="${f.code}" class="${isCalc?'calc':''}${ng?' bad':''}" ${isCalc?'readonly tabindex="-1"':''}
+             value="${isCalc?shown(f):shown(f,true)}" placeholder="${isCalc?'':(isAutoNow?'자동 '+shown(f):(isText?'':'0'))}" style="${isText?'text-align:left':''}"${f.list?` list="dl_${f.list}"`:''}>`}
              ${isAutoNow?`<div class="autotext">비워 두면 자동 값 사용</div>`:''}
-             ${f.type==='choice'?choiceHint(f):''}
+
              ${ng?`<div class="ngtext">엑셀 ${isText?excelRef[f.code]:fmt(excelRef[f.code])}</div>`:''}</td>${chk}`;
       tb.appendChild(tr);
     });
     d.appendChild(tb); grid.appendChild(d);
   });
   m.querySelectorAll('#colSeg button').forEach(b=>b.onclick=()=>{ cols=Number(b.dataset.c); localStorage.setItem('taxform_cols',cols); renderInput(); });
+  m.querySelectorAll('select.choice').forEach(sel=>sel.addEventListener('change',()=>{
+    values[sel.dataset.code]=sel.value; recalc(); renderTopbar(); renderInput();
+    const n=document.querySelector(`select[data-code="${sel.dataset.code}"]`); if(n) n.focus(); }));
   m.querySelectorAll('input:not([readonly])').forEach(inp=>{
     const f=fieldMap()[inp.dataset.code];
     inp.addEventListener('blur',()=>{
@@ -803,6 +887,22 @@ function renderInput(){
   });
 }
 
+/* 고르는 칸: 드롭다운. 값은 번호(1 · 2 · 30)로 저장 → 서식 그림엔 그 번호에 동그라미 */
+function choiceSelect(f,ng){
+  const v=String(values[f.code]??'').trim(), known=f.options.some(o=>o.v===v);
+  return `<select class="choice${ng||(v&&!known)?' bad':''}" data-code="${f.code}">
+    <option value="">— 선택 —</option>
+    ${f.options.map(o=>`<option value="${o.v}"${o.v===v?' selected':''}>${o.v} · ${o.l}</option>`).join('')}
+    ${v&&!known?`<option value="${v}" selected>${v} · 없는 번호</option>`:''}</select>`;
+}
+/* 작성방법 점검 패널 */
+function checksHTML(form){
+  const list=form.checks(c=>num(eff(c)), c=>String(eff(c)??'').trim());
+  if(!list.length) return `<div class="checks"><h3>작성방법 점검</h3><div class="ck info">⑪ 사업연도와 ㉟ · ⑮ · ⑰ 등을 고르면 신고기한과 첨부서류를 안내합니다.</div></div>`;
+  return `<div class="checks"><h3>작성방법 점검 <a href="#${current}/aux">신고·납부 기한 보기 →</a></h3>
+    ${list.map(([lv,t])=>`<div class="ck ${lv}"><i>${lv==='warn'?'!':'i'}</i><span>${t}</span></div>`).join('')}
+    <div class="cknote">공휴일은 토·일과 날짜가 고정된 공휴일·노동절만 반영합니다. 설날·추석·대체공휴일·선거일에 걸리면 달력으로 확인하세요.</div></div>`;
+}
 /* 고르는 칸: 입력한 번호의 뜻, 또는 고를 수 있는 번호 목록 */
 function choiceHint(f){
   const v=String(values[f.code]??'').trim(), o=f.options.find(x=>x.v===v);
