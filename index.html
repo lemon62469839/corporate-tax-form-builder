@@ -57,7 +57,11 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   .navitem .ic{width:18px;text-align:center;opacity:.9}
   .navform{font-size:13px;color:#e5ecf7;font-weight:600;padding:12px 10px 4px;display:flex;justify-content:space-between;align-items:center}
   .navform .badge{font-size:10.5px;font-weight:500;color:#8fa0bb;background:var(--nav2);padding:2px 7px;border-radius:99px}
-  .navsub{padding-left:8px}
+  .navsub{padding-left:8px;overflow:hidden;transition:max-height .2s ease}
+  .navsub.closed{max-height:0!important}
+  .navform{cursor:pointer;border-radius:8px;user-select:none} .navform:hover{background:rgba(255,255,255,.05)}
+  .navform .ttl{display:flex;align-items:center;gap:6px} .navform .chev{font-size:10px;color:#8fa0bb;transition:transform .2s;display:inline-block}
+  .navform.open .chev{transform:rotate(90deg)} .navform.cur .ttl{color:#fff}
   .navsub .navitem{font-size:13px;padding:7px 10px}
   .navitem .cnt{margin-left:auto;font-size:10.5px;background:#3a2f12;color:#f5c869;border-radius:99px;padding:1px 7px}
   .navitem.on .cnt{background:rgba(255,255,255,.25);color:#fff}
@@ -871,6 +875,7 @@ function keyResults(k){ /* 구역마다 마지막 계산 칸 = 그 구역의 결
 }
 
 /* 왼쪽 메뉴: 홈 + 별지 서식별 (입력 / 서식에 찍어 보기) */
+let navOpen = JSON.parse(localStorage.getItem('taxform_nav')||'{}');   /* 서식별 메뉴 펼침 상태 */
 function renderTabs(){
   const t=document.getElementById('tabs'); t.innerHTML='';
   const item=(label,ic,on,fn)=>{ const b=document.createElement('button'); b.className='navitem'+(on?' on':'');
@@ -879,14 +884,18 @@ function renderTabs(){
   const lab=document.createElement('div'); lab.className='navlabel'; lab.textContent='별지 서식'; t.appendChild(lab);
   for(const k of formKeys()){
     const f=FORMS[k], n=formFields(k).length;
-    const h=document.createElement('div'); h.className='navform';
-    h.innerHTML=`<span>제${f.no}호서식</span><span class="badge">${n?n+'칸':'준비 중'}</span>`; t.appendChild(h);
-    const sub=document.createElement('div'); sub.className='navsub';
+    /* 서식 이름을 누르면 아래 메뉴(입력 · 부속 계산 · 서식에 찍어 보기)가 펼쳐지고 접힌다. 지금 보는 서식은 처음에 펼쳐 둔다 */
+    const isOpen = k in navOpen ? navOpen[k] : (k===current && view!=='home');
+    const h=document.createElement('div'); h.className='navform'+(isOpen?' open':'')+(k===current&&view!=='home'?' cur':'');
+    h.innerHTML=`<span class="ttl"><span class="chev">▶</span>제${f.no}호서식</span><span class="badge">${n?n+'칸':'준비 중'}</span>`; t.appendChild(h);
+    const sub=document.createElement('div'); sub.className='navsub'+(isOpen?'':' closed');
+    h.onclick=()=>{ navOpen[k]=!h.classList.contains('open'); localStorage.setItem('taxform_nav',JSON.stringify(navOpen));
+      h.classList.toggle('open',navOpen[k]); sub.classList.toggle('closed',!navOpen[k]); };
     sub.appendChild(item(MODES.input,'✎',k===current&&view==='input',()=>go('input',k)));
     const na=f.sections.filter(s=>s.aux).length;
     if(na) sub.appendChild(item(`${MODES.aux} <span class="cnt">${na}</span>`,'⊕',k===current&&view==='aux',()=>go('aux',k)));
     sub.appendChild(item(MODES.overlay,'▤',k===current&&view==='overlay',()=>go('overlay',k)));
-    t.appendChild(sub);
+    t.appendChild(sub); sub.style.maxHeight=sub.scrollHeight+'px';
   }
 }
 
