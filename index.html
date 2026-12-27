@@ -582,15 +582,33 @@ aside .fold .sheet{margin-bottom:12px}aside .sys th{border-bottom-width:1px}
 .aps>*{min-width:0}.aps .sheet svg{min-width:560px}.aps .miss{font-size:14px}.aps .miss a{color:inherit}.fg{display:grid;gap:12px;padding-bottom:18px}.fg .hint{text-align:left}
 .asset{display:grid;gap:12px;border-top:1px dashed var(--line);padding-top:12px}.mon{display:grid;grid-template-columns:56px repeat(2,minmax(0,1fr));gap:6px 10px;align-items:center;font-size:14px}.mon input{height:38px}
 @media(max-width:1160px){.apg{grid-template-columns:minmax(0,1fr)}}
+.pg h3{font-size:14px;margin:18px 0 4px}.pg:first-child h3{margin-top:0}.pc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;text-align:left;padding:14px 0;min-height:0;border:0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:0;font-weight:500}
+.pc b{font-size:18px;font-weight:800;line-height:1.35}.pc small{grid-column:1;font-size:13px;line-height:1.5}.pc .go{grid-column:2;grid-row:1/span 2;font-size:14px;font-weight:700;border:1px solid var(--on);border-radius:4px;padding:8px 12px;white-space:nowrap}.pc .go.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}.pc:hover b{text-decoration:underline;text-underline-offset:4px}
+#v_home .two+.two{margin-top:0}
+@media(max-width:480px){#v_home .two{grid-template-columns:minmax(0,1fr)}}
 html{color-scheme:light!important}.shell{grid-template-columns:minmax(0,1fr)!important}.shell>nav{display:none!important}</style></head><body>
 <div class="shell">
-<nav aria-label="판단 메뉴"><div><p>판단 메뉴</p><a href="#sme" id="n_sme">중소기업 판단<small id="n1"></small></a><a href="#form51" id="n_form51">기준검토표<small id="nf"></small></a><a href="#special" id="n_special">특별세액감면<small id="nsp"></small></a><a href="#startup" id="n_startup">창업중소기업 감면<small id="nst"></small></a><a href="#credit" id="n_credit">세액공제 판단<small id="n2"></small></a><a href="#list" id="n_list">판단한 회사 목록<small id="n3"></small></a></div></nav>
-<div><div id="v_sme"><div class="app">
-<main>
-<header><h1>세법상 중소기업 판정기</h1>
-<p>조세특례제한법 시행령 제2조와 제6조 제4항에 따라 법인이 중소기업인지, 그중 소기업인지 가립니다. 2025년 이후 개시하는 사업연도에 쓸 수 있습니다.</p>
+<nav aria-label="판단 메뉴"><div><p>판단 메뉴</p><a href="#home" id="n_home">회사 정보와 적용 제도<small id="n0"></small></a><a href="#sme" id="n_sme">중소기업 판단<small id="n1"></small></a><a href="#form51" id="n_form51">기준검토표<small id="nf"></small></a><a href="#special" id="n_special">특별세액감면<small id="nsp"></small></a><a href="#startup" id="n_startup">창업중소기업 감면<small id="nst"></small></a><a href="#credit" id="n_credit">세액공제 판단<small id="n2"></small></a><a href="#list" id="n_list">판단한 회사 목록<small id="n3"></small></a></div></nav>
+<div><div id="v_home"><div class="app"><main>
+<header><h1>회사 정보와 적용 제도</h1><p>회사 정보를 넣고 고르면 쓸 수 있는 세액감면과 세액공제가 바로 나옵니다. 제도를 누르면 신청서로 넘어가고, 여기 넣은 값은 서식에 저절로 들어갑니다.</p>
 <div class="row" style="margin-top:16px"><button id="undo" hidden>되돌리기</button><button id="reset">모두 지우기</button></div>
 <span id="demoNote" hidden></span></header>
+<details class="sec" id="x_h1"><summary><h2>회사 기본정보</h2><span class="sv" id="v_x_h1"></span></summary><div class="bd"><div class="two"><div><label for="h_name">법인명</label><input id="h_name" data-h="name" autocomplete="off"></div><div><label for="h_f51.no">사업자등록번호</label><input id="h_f51.no" data-h="f51.no" autocomplete="off"></div></div><div class="two"><div><label for="h_start">사업연도 개시일</label><input id="h_start" data-h="start" type="date" autocomplete="off"></div><div><label for="h_end">사업연도 종료일</label><input id="h_end" data-h="end" type="date" autocomplete="off"></div></div>
+<div class="two"><div><label for="h_fdate">창업일(법인 설립등기일)</label><input id="h_fdate" data-h="fdate" type="date" autocomplete="off"></div><div><label for="h_ap.rep">대표자 성명</label><input id="h_ap.rep" data-h="ap.rep" autocomplete="off"></div></div><div><label for="h_ap.addr">본점 소재지</label><input id="h_ap.addr" data-h="ap.addr" autocomplete="off"></div><div><button data-next>다음</button></div></div></details>
+<details class="sec" id="x_h2"><summary><h2>업종과 규모</h2><span class="sv" id="v_x_h2"></span></summary><div class="bd"><div class="two"><div id="w_b.id"><label for="h_b.id">업종</label><select id="h_b.id" data-h="b.id"></select></div><div id="w_b.det"><label for="h_b.det">세부 업종</label><select id="h_b.det" data-h="b.det"></select></div></div><div id="w_b.ok"><label for="h_b.ok">추가 조건</label><select id="h_b.ok" data-h="b.ok"></select></div><div class="two"><div id="w_b.reg"><label for="h_b.reg">사업장 지역</label><select id="h_b.reg" data-h="b.reg"></select></div><div><label for="h_b.sales">이번 사업연도 매출액(원)</label><input id="h_b.sales" data-h="b.sales" class="num" inputmode="numeric" autocomplete="off"><span class="hint">&nbsp;</span></div></div><div class="two"><div><label for="h_asset">사업연도 종료일 자산총액(원)</label><input id="h_asset" data-h="asset" class="num" inputmode="numeric" autocomplete="off"><span class="hint">&nbsp;</span></div><div></div></div><div class="fs" data-hq="hq"></div><p class="note" id="h_multi">업종이 둘 이상이면 가장 큰 업종을 넣고 <a href="#sme">중소기업 판단</a>에서 나머지를 더하세요.</p><div><button data-next>다음</button></div></div></details>
+<details class="sec" id="x_h3"><summary><h2>중소기업 요건</h2><span class="sv" id="v_x_h3"></span></summary><div class="bd"><div class="row"><button id="h_no">모두 아니오</button></div><div><div class="fs" data-hq="conv"></div><div class="fs" data-hq="group"></div><div class="fs" data-hq="big"></div><div class="fs" data-hq="ltd"></div><div class="fs" data-hq="rel"></div></div><p class="note" id="h_more" hidden></p><div><button data-next>다음</button></div></div></details>
+<details class="sec" id="x_h4"><summary><h2>이번 사업연도에 있었던 일</h2><span class="sv" id="v_x_h4"></span></summary><div class="bd"><div><div class="fs" data-hq="inc"></div><div class="fs" data-hq="inv"></div><div class="fs" data-hq="hire"></div><div class="fs" data-hq="rnd"></div></div><div><button data-next>다음</button></div></div></details>
+<details class="sec" id="x_h5"><summary><h2>신청서에 들어갈 정보</h2><span class="sv" id="v_x_h5"></span></summary><div class="bd"><div class="two"><div><label for="h_ap.tax">산출세액(원)</label><input id="h_ap.tax" data-h="ap.tax" class="num" inputmode="numeric" autocomplete="off"></div><div><label for="h_ap.base">과세표준(원)</label><input id="h_ap.base" data-h="ap.base" class="num" inputmode="numeric" autocomplete="off"></div></div><p class="note">법인세 과세표준 및 세액조정계산서(별지 제3호)에서 옮깁니다.</p><div class="two"><div><label for="h_ap.date">신청일</label><input id="h_ap.date" data-h="ap.date" type="date" autocomplete="off"></div><div><label for="h_ap.office">관할 세무서</label><input id="h_ap.office" data-h="ap.office" autocomplete="off"></div></div><div><label for="h_ap.tel">전화번호(선택)</label><input id="h_ap.tel" data-h="ap.tel" autocomplete="off"></div></div></details>
+</main>
+<aside id="result0"><div class="stick"><div aria-live="polite"><p class="who" id="h_who"></p><p class="big" id="h_v"></p><p id="h_why" style="margin-top:10px;font-weight:500"></p></div>
+<div id="h_list"></div>
+<details class="fold" id="h_comb"><summary>함께 쓸 때 주의할 점</summary><ul style="margin:6px 0 12px;padding-left:18px;font-size:14px"></ul></details>
+<div class="row"><button data-nav="sme">중소기업 판정 근거</button><button data-nav="form51">기준검토표</button><button class="save">목록에 저장</button><span class="saved" role="status"></span></div></div></aside></div>
+<button class="mini" data-to="result0"><span id="h_mini"></span><small>제도 보기</small></button></div>
+<div id="v_sme" hidden><div class="app">
+<main>
+<header><h1>세법상 중소기업 판정기</h1>
+<p>조세특례제한법 시행령 제2조와 제6조 제4항에 따라 법인이 중소기업인지, 그중 소기업인지 가립니다. 2025년 이후 개시하는 사업연도에 쓸 수 있습니다.</p></header>
 
 <details class="sec" id="x_corp"><summary><h2>법인과 사업연도</h2><span class="sv" id="v_x_corp"></span></summary><div class="bd">
 <div><label for="name">법인명</label><input id="name" autocomplete="off"></div>
@@ -1171,18 +1189,55 @@ for(const k in Q)$('s_'+k).value=ans(k)||'';$('fdate').value=S.fdate||'';for(con
 // 접힌 묶음의 제목 줄에 넣은 값이나 남은 일을 보여 준다: [끝났는가, 요약]
 function folds(){const q=S.q,n=(...k)=>k.filter(x=>!q[x]).length,left=(...k)=>[!n(...k),n(...k)?`답할 질문 ${n(...k)}개`:'모두 답함'];
 const used=S.biz.filter(b=>b.id),dt=used.length>0&&used.every(b=>{const d=detOf(b);return d&&b.reg&&(!d.cond||b.ok)}),dn=used.map(b=>detOf(b)?.name).filter(Boolean),one=dn.length>1?`${dn[0]} 외 ${dn.length-1}개`:dn[0],rel=q.rel==='n'?[true,'없음']:q.rel==='y'?[R.checks.find(c=>c.key==='rel')?.st!=='wait'&&!R.period,`${S.rels.length}개 회사`]:[false];
-return{x_corp:[!!S.name&&!R.period,`${S.name}, ${(S.end||'').slice(0,4)}년`],x_sales:[R.sales!=null,R.sales!=null?eok(R.sales):''],x_asset:[amt(S.asset)!=null,amt(S.asset)!=null?eok(amt(S.asset)):''],x_indep:left('group','big','ltd'),x_rel:rel,graceSec:[R.v==='grace'||R.v==='no',R.v==='grace'?`${R.last}년까지`:'유예기간 없음'],
+return{...homeFolds(),x_corp:[!!S.name&&!R.period,`${S.name}, ${(S.end||'').slice(0,4)}년`],x_sales:[R.sales!=null,R.sales!=null?eok(R.sales):''],x_asset:[amt(S.asset)!=null,amt(S.asset)!=null?eok(amt(S.asset)):''],x_indep:left('group','big','ltd'),x_rel:rel,graceSec:[R.v==='grace'||R.v==='no',R.v==='grace'?`${R.last}년까지`:'유예기간 없음'],
 miss51:[!F.miss.length,''],x_head:[!!F.v.no&&F.rows.length>0&&F.rows.slice(0,2).every(r=>r.code),F.v.no],mid51:[F.v[26]==='Y'||!!F.v[28],F.v[26]==='Y'?'작성하지 않음':yn(F.v[28])],
 x_detS:[dt&&!!q.hq,one],x_detU:[dt&&!!S.fdate,one],x_detC:[dt,one],x_year:left('inv','hire','rnd'),x_faith:left('ltd','conv3','audit')}}
 function drawFold(){const f=folds();for(const k in f){const e=$('v_'+k),[ok,t]=f[k];e.className='sv'+(ok?'':' todo');e.textContent=k==='miss51'?F.miss.length+'개':ok?t:t&&t.startsWith('답할')?t:'입력 필요'}
 for(const [g,o] of[['sp',C.list[0]],['st',C.list[1]]])CK[g].forEach(([,l],i)=>{const x=o.rows.filter(r=>l.some(a=>a[0]===r.id)),c=s=>x.filter(r=>r.st===s).length,e=$(`g_${g}_${i}`).querySelector('.sv');e.className='sv'+(c('wait')?' todo':'');e.textContent=[c('no')&&`미충족 ${c('no')}`,c('wait')&&`확인 ${c('wait')}`,!c('no')&&!c('wait')&&'확인 끝'].filter(Boolean).join(', ')});
 const by=s=>R.checks.filter(c=>c.st===s).length;$('ckT').textContent=`요건별 결과: 충족 ${by('ok')}개`+(by('no')?`, 미충족 ${by('no')}개`:'')+(by('wait')?`, 입력 필요 ${by('wait')}개`:'')}
 // 화면마다 아직 끝나지 않은 첫 묶음만 펼친다
-const VIEWS=['sme','form51','special','startup','credit'],inView=v=>[...document.querySelectorAll(`#v_${v} main .sec,#v_${v} main .grp`)];
-function refold(){for(const v of VIEWS){let hit=false;for(const d of inView(v)){const todo=!d.hidden&&!hit&&!!d.querySelector('.sv')?.classList.contains('todo');d.open=todo;if(todo)hit=true}label(v)}}
+const VIEWS=['home','sme','form51','special','startup','credit'],inView=v=>[...document.querySelectorAll(`#v_${v} main .sec,#v_${v} main .grp`)];
+let typing=false;
+function refold(){for(const v of VIEWS){if(typing&&v==='home')continue;let hit=false;for(const d of inView(v)){const todo=!d.hidden&&!hit&&!!d.querySelector('.sv')?.classList.contains('todo');d.open=todo;if(todo)hit=true}label(v)}}
 const label=v=>{const b=document.querySelector(`#v_${v} .all`);if(b)b.textContent=inView(v).some(d=>d.open)?'모두 접기':'모두 펼치기'};
-for(const v of VIEWS){const b=document.createElement('button');b.className='all';b.onclick=()=>{const o=!inView(v).some(d=>d.open);inView(v).forEach(d=>d.open=o);label(v)};const hd=document.querySelector(`#v_${v} header`);let w=hd.querySelector('.row');if(!w){w=document.createElement('div');w.className='row';w.style.marginTop='16px';hd.append(w)}w.append(b);inView(v).forEach(d=>d.addEventListener('toggle',()=>label(v)))}
+for(const v of VIEWS){const b=document.createElement('button');b.className='all';b.onclick=()=>{const o=!inView(v).some(d=>d.open);inView(v).forEach(d=>d.open=o);label(v)};const hd=document.querySelector(`#v_${v} header`);let w=hd.querySelector('.row');if(!w){w=document.createElement('div');w.className='row';w.style.marginTop='16px';hd.append(w)}if(v!=='home'){const h=document.createElement('button');h.textContent='← 회사 정보와 적용 제도';h.onclick=()=>goV('home');w.prepend(h)}w.append(b);inView(v).forEach(d=>d.addEventListener('toggle',()=>label(v)))}
 let R;
+// ---- 첫 화면: 다른 화면과 같은 값(S)을 쓴다
+const HQ=[...document.querySelectorAll('[data-hq]')],HI=()=>document.querySelectorAll('#v_home [data-h]');
+for(const e of HQ){const k=e.dataset.hq;e.innerHTML=`<label for="hs_${k}">${Q[k][0]}</label><select id="hs_${k}" data-h="q.${k}"><option value="">선택</option><option value="y">예</option><option value="n">아니오</option></select>${k==='ltd'?`<small>${Q[k][1]}</small>`:why(Q[k][1],SRC[k])}`}
+const hGet=k=>{const[a,b]=k.split('.');return a==='b'&&b?S.biz[0][b]||'':b?(S[a]||{})[b]||'':S[k]||''},isM=k=>['b.sales','asset','ap.tax','ap.base'].includes(k);
+const bizNo=(el,v)=>{const d=v.replace(/\D/g,'').slice(0,10);return el.selectionStart===v.length?[d.slice(0,3),d.slice(3,5),d.slice(5)].filter(Boolean).join('-'):v};
+$('v_home').addEventListener('input',e=>{const k=e.target.dataset.h;if(!k)return;if(isM(k))money(e);if(k==='f51.no')e.target.value=bizNo(e.target,e.target.value);
+const v=e.target.value,[a,b]=k.split('.');if(a==='b'){const r=S.biz[0];r[b]=v;if(b==='id'){r.det='';r.ok=''}if(b==='det')r.ok=''}else if(b)(S[a]=S[a]||{})[b]=v;else S[k]=v;
+if(k==='q.rel'&&v==='y'&&!S.rels.length)S.rels.push(newRel());typing=true;fill();typing=false});
+$('h_no').onclick=()=>{for(const k of['conv','group','big','ltd','rel'])S.q[k]='n';typing=true;fill();typing=false};
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>{const d=b.closest('details'),n=d.nextElementSibling;d.open=false;n.open=true;n.querySelector('summary').focus();n.scrollIntoView({block:'nearest'})});
+document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>goV(b.dataset.nav));
+function homeFolds(){const q=S.q,b=S.biz[0],d=b.id&&detOf(b),n=(...k)=>k.filter(x=>!q[x]).length,L=(...k)=>[!n(...k),n(...k)?`답할 질문 ${n(...k)}개`:'모두 답함'],a=S.ap||{};
+return{x_h1:[!!(S.name&&(S.f51||{}).no&&S.fdate&&a.rep&&a.addr&&!R.period),S.name],x_h2:[!!(d&&b.reg&&q.hq&&(!d.cond||b.ok)&&amt(b.sales)!=null&&amt(S.asset)!=null),d?d.name:''],x_h3:R.v!=='wait'&&!n('conv','group','big','ltd','rel')?[true,'모두 답함']:n('conv','group','big','ltd','rel')?L('conv','group','big','ltd','rel'):[false],x_h4:L('inc','inv','hire','rnd'),x_h5:[!!(amt(a.tax)!=null&&amt(a.base)!=null&&a.date&&a.office),'입력 끝']}}
+const HV={sp:'special',st:'startup',iv:'credit',em:'credit',rd:'credit',gs:'credit'},HG={iv:'통합투자세액공제',em:'통합고용세액공제',rd:'연구·인력개발비 세액공제'};
+function hAmt(k){const w=n=>n!=null&&n>0?`신청서 금액 ${won(n)}`:'',o=k==='sp'?AF.sp.out.t9:k==='st'?AF.st.out.S9:(AF.cr.out[k]||[])[0];return w(o)}
+function hCard(o){const g=o.key,ck=g==='sp'||g==='st',form=o.st==='yes'&&g!=='gs',am=form?hAmt(g):'';
+const t=o.st==='no'?(ck?$('why_'+g).textContent:o.head):o.st==='yes'?[ck?VD[g]:o.head,am,ck&&o.left?`확인할 요건 ${o.left}개`:''].filter(Boolean).join(', '):R.v==='wait'&&ck?'중소기업 판단에 필요한 값을 먼저 넣어 주세요.':ck?`${o.head}. 확인할 요건 ${o.left}개`:o.head;
+return `<button class="pc" data-k="${g}" data-form="${form?1:''}"><b>${o.name}</b><small>${esc(t)}</small><span class="go${form?' on':''}">${form?'신청서 채우기':o.st==='no'?'이유 보기':'요건 확인'}</span></button>`}
+function drawHome(){const b=S.biz[0],o=DET.filter(d=>b.id&&d.ids.includes(b.id)),d=b.id&&detOf(b),fillS=(k,h)=>{const e=$('h_'+k);if(e.dataset.c!==h){e.dataset.c=h;e.innerHTML=h}};
+if(!$('h_b.id').options.length)$('h_b.id').innerHTML=$('bi0').innerHTML;
+fillS('b.det',(o.length===1?'':opt('',b.id?'선택하세요':'업종을 먼저 고르세요'))+o.map(x=>opt(x.name,x.name)).join(''));if(!$('h_b.reg').options.length)$('h_b.reg').innerHTML=opt('','선택하세요')+Object.entries(REG).map(([k,t])=>opt(k,t)).join('');
+fillS('b.ok',opt('','선택하세요')+opt('y','예')+opt('n','아니오'));$('w_b.ok').hidden=!(d&&d.cond);if(d&&d.cond)$('w_b.ok').querySelector('label').textContent=d.cond;
+for(const e of HI()){const k=e.dataset.h;let v=k==='b.det'&&d?d.name:hGet(k);if(isM(k))v=comma(v);if(e!==document.activeElement||e.tagName==='SELECT')if(e.value!==v)e.value=v}
+for(const k of['b.sales','asset']){const n=amt(hGet(k));$('h_'+k).nextElementSibling.textContent=n==null?'\u00a0':eok(n)}
+$('h_multi').innerHTML=S.biz.length>1?`업종이 ${S.biz.length}개입니다. 여기에는 첫 업종만 보입니다. 나머지는 <a href="#sme">중소기업 판단</a>에서 고치세요.`:'업종이 둘 이상이면 가장 큰 업종을 넣고 <a href="#sme">중소기업 판단</a>에서 나머지를 더하세요.';
+const mo=[S.q.conv==='y'&&!S.months&&'매출이 발생한 개월 수',S.q.rel==='y'&&R.checks.find(c=>c.key==='rel')?.st==='wait'&&'관계기업의 매출액과 지분율',R.askGrace&&R.v==='wait'&&'유예기간 질문'].filter(Boolean);$('h_more').hidden=!mo.length;$('h_more').innerHTML=`<a href="#sme">중소기업 판단</a>에서 ${mo.join(', ')}을(를) 더 넣어 주세요.`;
+$('h_who').textContent=$('who').textContent;$('h_v').textContent=VERDICT[R.v]+(R.v==='grace'?'(유예)':'');$('h_why').textContent=R.why;
+const G=[['yes','적용 가능한 제도'],['wait','더 확인할 제도'],['no','적용되지 않는 제도']].map(([k,t])=>[k,t,C.list.filter(o=>o.st===k)]),Y=G[0][2].length;
+const was=$('h_list').querySelector('details')?.open,fk=document.activeElement?.closest?.('.pc')?.dataset.k;
+$('h_list').innerHTML=G.filter(x=>x[2].length).map(([k,t,l])=>k==='no'?`<details class="fold pg"${was?' open':''}><summary>${t} ${l.length}개</summary>${l.map(hCard).join('')}</details>`:`<div class="pg"><h3>${t} ${l.length}개</h3>${l.map(hCard).join('')}</div>`).join('');if(fk)$('h_list').querySelector(`[data-k=${fk}]`)?.focus();
+$('h_comb').hidden=!C.comb.length||Y<2;$('h_comb').querySelector('ul').innerHTML=C.comb.map(t=>`<li>${t}</li>`).join('');$('n0').textContent=`적용 가능 ${Y}개`;$('h_mini').textContent=`${$('h_v').textContent}, 적용 가능 ${Y}개`}
+// 제도를 누르면 그 화면으로: 신청할 수 있으면 신청서 묶음을 펼쳐 보여 준다
+$('h_list').addEventListener('click',e=>{const c=e.target.closest('.pc');if(!c)return;const k=c.dataset.k,g=HV[k]==='credit'?'cr':k;
+after=c.dataset.form?()=>{$('apd_'+g).open=true;if(HG[k])for(const d of $('apf_'+g).querySelectorAll('.grp'))d.open=d.dataset.t===HG[k]||(k==='iv'&&d.dataset.t==='투자자산 명세서');else{const l=[...$('apf_'+g).querySelectorAll('.grp')],f=l.find(d=>d.querySelector('.sv.todo'))||l[0];l.forEach(d=>d.open=d===f)}$('ap_'+g).scrollIntoView();$('apd_'+g).querySelector('summary').focus({preventScroll:true})}
+:()=>{const v=$('v_'+HV[k]),d=k==='gs'?$('x_faith'):null;if(d){d.open=true;d.scrollIntoView()}else v.querySelector('h1').scrollIntoView({block:'end'})};
+if(HV[k])goV(HV[k])});
 function calc(){
 R=judge(S);const y=S.q;
 $('convBox').hidden=y.conv!=='y';$('relBox').hidden=y.rel!=='y';$('relBox').style.display=y.rel==='y'?'grid':'none';
@@ -1203,7 +1258,7 @@ $('pin').style.setProperty('text-align',x<18?'left':x>82?'right':'center');
 document.querySelectorAll('.zones span').forEach((e,i)=>e.className=i===z?'on':'');$('l1').textContent=eok(R.small);$('l2').textContent=eok(R.mid)}
 $('checks').innerHTML=R.checks.map(c=>`<li><span class="tag ${c.st}">${{ok:'충족',no:'미충족',wait:'입력'}[c.st]}</span><div><b>${c.name}</b><small>${esc(c.text)}</small></div></li>`).join('')+(R.sales!=null&&!R.period&&!R.hard.length?`<li><span class="tag ${R.sales<=R.small?'ok':'no'}">${R.sales<=R.small?'충족':'미충족'}</span><div><b>소기업 매출액</b><small>${eok(R.sales)} / 기준 ${eok(R.small)} 이하</small></div></li>`:'');
 $('warn').innerHTML=R.warn.map(w=>`<li>${esc(w)}</li>`).join('');
-drawCredit();draw51s();drawFold();drawAp();table();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
+drawCredit();draw51s();drawAp();drawHome();drawFold();table();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
 P.changed(SMEAPI)}
 function table(){const f=$('find').value.trim().toLowerCase();$('tblNote').textContent=(R.isNew?'2025년 9월 1일 개정 금액입니다.':'2025년 9월 1일 개정 전 금액입니다.')+' 금액 이하이면 충족합니다. 입력한 주된 업종은 색으로 표시합니다.';
 $('tbl').innerHTML=IND.filter(i=>i.flag!=='play'&&i.flag!=='rent'&&(i.id+i.name).toLowerCase().includes(f)).map(i=>`<tr class="${R.main&&(R.main.id===i.id||(R.main.flag==='rent'&&i.id==='L'))?'me':''}"><td>${i.name.replace('부동산업(임대업 제외)','부동산업')}</td><td>${i.id}</td><td class="r">${(R.isNew?i.mn:i.mo).toLocaleString()}억원</td><td class="r">${R.isNew?i.sn:i.so}억원</td></tr>`).join('')||'<tr><td colspan="4">찾는 업종이 없습니다. 다른 낱말로 찾아 보세요.</td></tr>'}
@@ -1249,11 +1304,12 @@ const n=C.list.slice(2).filter(o=>o.st==='yes').length,w=C.list.slice(2).filter(
 function table2(){const f=$('find2').value.trim().toLowerCase(),cur=new Set(S.biz.map(detOf).filter(Boolean)),m=(v,c)=>v===0?'<span class="mark n">제외</span>':v==='?'?'<span class="mark">확인</span>':`<span class="mark">${c?'조건':'해당'}</span>`;
 $('tbl2').innerHTML=DET.map(d=>[d,d.ids.includes('C10')?'제조업: '+d.name:d.name]).filter(([d,n])=>n.toLowerCase().includes(f)).map(([d,n])=>`<tr class="${cur.has(d)?'me':''}"><td>${n}</td><td>${m(d.S,d.on.includes('S'))}</td><td>${m(d.U,d.on.includes('U'))}</td><td>${m(d.ban.includes('inv')?0:1)}</td><td>${m(d.ban.includes('hire')?0:1)}</td></tr>`).join('')||'<tr><td colspan="5">찾는 업종이 없습니다. 다른 낱말로 찾아 보세요.</td></tr>'}
 $('find2').addEventListener('input',table2);
-function route(top){const v=['form51','special','startup','credit','list'].find(k=>VIEW===k)||'sme';for(const k of['sme','form51','special','startup','credit','list']){$('v_'+k).hidden=k!==v;k===v?$('n_'+k).setAttribute('aria-current','page'):$('n_'+k).removeAttribute('aria-current')}if(top)scrollTo(0,0)}
+let after=null;const goV=v=>P.go(v);
+function route(top){const v=['sme','form51','special','startup','credit','list'].find(k=>VIEW===k)||'home';for(const k of['home','sme','form51','special','startup','credit','list']){$('v_'+k).hidden=k!==v;k===v?$('n_'+k).setAttribute('aria-current','page'):$('n_'+k).removeAttribute('aria-current')}if(top)scrollTo(0,0);if(after){const f=after;after=null;f()}}
 route();
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented)return;const h=a.getAttribute('href');if(h[0]==='#'){e.preventDefault();P.go(h.slice(1))}else{a.target='_blank';a.rel='noopener'}});
 for(const t of['dragover','drop'])addEventListener(t,e=>{e.preventDefault();if(t==='drop'&&e.dataTransfer.files.length)P.files(e.dataTransfer.files)});
-$('toCredit').onclick=()=>{P.go('special')};
+$('toCredit').onclick=()=>goV('special');
 document.querySelectorAll('.mini').forEach(b=>b.onclick=()=>$(b.dataset.to).scrollIntoView());
 $('copy2').onclick=async()=>{const t=['세액공제 판단',$('who2').textContent,'중소기업 판단: '+$('sme2').textContent,'',...C.list.slice(2).flatMap(o=>[`${o.name}: ${o.head}`,...o.list.filter(x=>x.t).map(x=>`  ${x.name}: ${x.t}`),...(o.note?['  '+o.note]:[])]),'',...C.comb].join('\n');
 try{await navigator.clipboard.writeText(t);$('copied2').textContent='복사했습니다.'}catch{$('copied2').textContent='복사하지 못했습니다. 화면을 선택해 복사하세요.'}setTimeout(()=>$('copied2').textContent='',3000)};
@@ -1343,8 +1399,8 @@ const drawCo=()=>{rowsCo();boxCo()},theCo=()=>CO.find(c=>c.id===cur);
 $('coRows').addEventListener('click',e=>{const b=e.target.closest('.co');if(!b)return;const id=b.dataset.id;cur=cur===id?'':id;drawCo();[...document.querySelectorAll('.co')].find(x=>x.dataset.id===id).focus()});
 $('coSys').addEventListener('input',e=>{const k=e.target.dataset.e;if(!k)return;const v=e.target.value.replace(/\D/g,'');e.target.value=comma(v);const c=theCo();(c.est=c.est||{})[k]=v;keepCo()});
 $('coTodo').oninput=e=>{theCo().todo=e.target.value;keepCo();coSum(theCo())};$('coMemo').oninput=e=>{theCo().memo=e.target.value;keepCo();coSum(theCo())};
-$('coOpen').onclick=()=>{keep();S={...JSON.parse(JSON.stringify(theCo().s)),lid:cur};$('demoNote').hidden=true;fill();P.go('sme')};
-$('newCo').onclick=()=>{keep();S=blank();$('demoNote').hidden=true;fill();P.go('sme')};
+$('coOpen').onclick=()=>{keep();S={...JSON.parse(JSON.stringify(theCo().s)),lid:cur};$('demoNote').hidden=true;fill();goV('home')};
+$('newCo').onclick=()=>{keep();S=blank();$('demoNote').hidden=true;fill();goV('home')};
 $('coDel').onclick=()=>{const i=CO.findIndex(c=>c.id===cur);gone=[i,CO[i]];CO.splice(i,1);cur='';$('unDel').hidden=false;keepCo();boxCo();$('unDel').focus()};
 $('unDel').onclick=()=>{CO.splice(gone[0],0,gone[1]);cur=gone[1].id;$('unDel').hidden=true;keepCo();boxCo()};
 $('coTodoCopy').onclick=async()=>{const c=theCo();let m='복사했습니다.';try{await navigator.clipboard.writeText(c.s.name+' 요청 서류\n'+lines(c.todo).map((x,i)=>`${i+1}. ${x}`).join('\n'))}catch{m='복사하지 못했습니다. 칸을 선택해 복사하세요.'}$('coMsg').textContent=m;setTimeout(()=>$('coMsg').textContent='',3000)};
@@ -3224,8 +3280,8 @@ let excelRef  = JSON.parse(localStorage.getItem(REFSTORE)||'{}');  // 엑셀에 
 let positions = JSON.parse(localStorage.getItem(POSSTORE)||'{}');  // 끌어서 옮긴 위치
 let current='f3', view='home', zoom=0.6, cols=Number(localStorage.getItem('taxform_cols')||2);
 /* 중소기업 판정기 화면 (주소 #sme/…) */
-const SME_VIEWS = { sme:'중소기업 판단', form51:'기준검토표', special:'특별세액감면', startup:'창업중소기업 감면', credit:'세액공제 판단', list:'판단한 회사 목록' };
-let smeView='sme', smeApi=null, smeInfo=JSON.parse(localStorage.getItem('taxform_sme_v1')||'{}');   /* smeInfo = 마지막 판정 결과 (메뉴·홈에 표시) */
+const SME_VIEWS = { home:'회사 정보와 적용 제도', sme:'중소기업 판단', form51:'기준검토표', special:'특별세액감면', startup:'창업중소기업 감면', credit:'세액공제 판단', list:'판단한 회사 목록' };
+let smeView='home', smeApi=null, smeInfo=JSON.parse(localStorage.getItem('taxform_sme_v1')||'{}');   /* smeInfo = 마지막 판정 결과 (메뉴·홈에 표시) */
 const fno = f => f.noLabel || f.no;
 const fname = f => f.nameLabel || `제${fno(f)}호서식`;   /* 19호(갑)처럼 서식 이름 뒤에 갑 · 을이 붙는 서식 */   /* 호수 표시 (6-11호처럼 가지번호가 있는 옛 서식) */
 const formKeys = () => Object.keys(FORMS).sort((a,b)=>(FORMS[a].no||0)-(FORMS[b].no||0));
@@ -3376,10 +3432,10 @@ function renderHome(){
   { const c=document.createElement('div'); c.className='card smecard';
     c.innerHTML=`<div class="top"><span class="no">중소기업 · 세액감면</span><span class="pc">기준검토표 · 신청서</span></div>
       <div class="tt">세법상 중소기업 판정기</div>
-      <div class="ds">중소기업·소기업인지 가리고, 받을 수 있는 세액감면과 세액공제를 확인해 신청서까지 채웁니다. 결과는 1호와 3호로 보낼 수 있습니다.</div>
+      <div class="ds">회사 정보를 넣으면 중소기업 여부와 쓸 수 있는 세액감면·세액공제가 나오고, 누르면 신청서까지 채웁니다. 결과는 1호와 3호로 보낼 수 있습니다.</div>
       <div class="smego">${Object.entries(SME_VIEWS).slice(1).map(([k,l])=>`<button class="btn" data-s="${k}">${l}</button>`).join('')}</div>
       <div class="key"><span>${smeInfo.name?smeInfo.name.replace(/[&<>"]/g,x=>'&#'+x.charCodeAt(0)+';'):'판정 결과'}</span><b>${smeInfo.label||'–'}</b></div>
-      <div class="btns"><button class="btn pri" data-s="sme">판단하기</button></div>`;
+      <div class="btns"><button class="btn pri" data-s="home">회사 정보 넣고 시작하기</button></div>`;
     c.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>go(b.dataset.s,'sme')); box.appendChild(c); }
   keys.forEach(k=>{
     const f=FORMS[k], fields=formFields(k);
@@ -3402,10 +3458,10 @@ function renderHome(){
 }
 
 /* 화면 이동: 주소 뒤 #f3/input 처럼 남아서 뒤로 가기·새로고침·즐겨찾기가 된다. */
-function go(mode,key){ location.hash = mode==='home' ? 'home' : `${key}/${mode}`; }
+function go(mode,key){ location.hash = mode==='home' && !key ? 'home' : `${key}/${mode}`; }
 function readHash(){
   const [k,mode]=location.hash.replace('#','').split('/');
-  if(k==='sme'){ view='sme'; smeView=mode in SME_VIEWS?mode:'sme'; }
+  if(k==='sme'){ view='sme'; smeView=mode in SME_VIEWS?mode:'home'; }
   else if(FORMS[k] && (mode in MODES)){ current=k; view=mode; } else view='home';
 }
 window.addEventListener('hashchange',()=>{ readHash(); render(); });
@@ -4024,7 +4080,7 @@ const SME_KIND = [['11','71','81','91'],['21','72','82','92'],['30','73','83','9
 /* 판정기 결과 중 작성기에 옮길 수 있는 칸. set = 그대로 넣기, add = 고른 줄끼리 더해 넣기, grp = 하나만 고르기 */
 function smePushRows(){
   const s=smeApi.state(), S=s.S, sme=['small','mid','grace'].includes(s.v), rows=[], notes=[];
-  if(s.v==='wait') return { rows, notes:['중소기업 판단이 아직 끝나지 않아 보낼 결과가 없습니다. 먼저 ‘중소기업 판단’을 채워 주세요.'] };
+  if(s.v==='wait') return { rows, notes:['중소기업 판단이 아직 끝나지 않아 보낼 결과가 없습니다. 먼저 ‘회사 정보와 적용 제도’를 채워 주세요.'] };
   const opts=FORMS.f1.sections.flatMap(x=>x.fields).find(f=>f.code==='H15').options, cur=String(eff('H15')??'').trim();
   const ok=c=>isSME(c)===sme, line=SME_KIND.find(l=>l.includes(cur)), to=cur&&ok(cur)?cur:sme?(line||SME_KIND[2])[0]:'';
   if(!(cur&&ok(cur))) rows.push({ n:'1호 ⑮ 종류별 구분', cur:(opts.find(o=>o.v===cur)||{}).l||'', sel:opts.filter(o=>o.v!=='50'&&isSME(o.v)===sme), to, code:'H15', on:!!to,
